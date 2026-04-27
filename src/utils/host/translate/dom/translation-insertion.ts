@@ -69,8 +69,23 @@ export function addInlineTranslation(ownerDoc: Document, translatedWrapperNode: 
 }
 
 export function addBlockTranslation(ownerDoc: Document, translatedWrapperNode: HTMLElement, translatedNode: HTMLElement): void {
-  const brNode = ownerDoc.createElement("br")
-  translatedWrapperNode.appendChild(brNode)
+  const parent = translatedWrapperNode.parentElement
+  const isFlexRow = parent && window.getComputedStyle(parent).display.includes("flex") && window.getComputedStyle(parent).flexDirection !== "column"
+  if (isFlexRow) {
+    // In a flex row, <br> doesn't create a line break. Insert a zero-width
+    // flex-basis 100% spacer before the wrapper so the wrapper starts on a
+    // new flex line.
+    const spacer = ownerDoc.createElement("span")
+    spacer.style.flexBasis = "100%"
+    spacer.style.height = "0"
+    spacer.style.overflow = "hidden"
+    spacer.textContent = "\u200B"
+    parent!.insertBefore(spacer, translatedWrapperNode)
+  }
+  else {
+    const brNode = ownerDoc.createElement("br")
+    translatedWrapperNode.appendChild(brNode)
+  }
   translatedNode.className = `${NOTRANSLATE_CLASS} ${BLOCK_CONTENT_CLASS}`
 }
 

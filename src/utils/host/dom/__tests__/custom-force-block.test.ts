@@ -74,4 +74,34 @@ describe("isCustomForceBlockTranslation", () => {
 
     expect(isCustomForceBlockTranslation(taskLists)).toBe(false)
   })
+
+  it("matches tweetText on x.com", () => {
+    setHost("x.com")
+
+    const tweetText = document.createElement("div")
+    tweetText.setAttribute("data-testid", "tweetText")
+    document.body.appendChild(tweetText)
+
+    expect(isCustomForceBlockTranslation(tweetText)).toBe(true)
+  })
+
+  it("matches tweetText on twitter.com", () => {
+    setHost("twitter.com")
+
+    const tweetText = document.createElement("div")
+    tweetText.setAttribute("data-testid", "tweetText")
+    document.body.appendChild(tweetText)
+
+    expect(isCustomForceBlockTranslation(tweetText)).toBe(true)
+  })
+
+  it("does not match tweetText on other host", () => {
+    setHost("mastodon.social")
+
+    const tweetText = document.createElement("div")
+    tweetText.setAttribute("data-testid", "tweetText")
+    document.body.appendChild(tweetText)
+
+    expect(isCustomForceBlockTranslation(tweetText)).toBe(false)
+  })
 })

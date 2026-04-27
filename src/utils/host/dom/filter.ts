@@ -125,7 +125,7 @@ export function isCustomForceBlockTranslation(element: HTMLElement): boolean {
   if (!forceBlockSelector)
     return false
 
-  return element.matches(forceBlockSelector)
+  return element.matches(forceBlockSelector) || !!element.closest(forceBlockSelector)
 }
 
 export function isDontWalkIntoButTranslateAsChildElement(element: HTMLElement): boolean {

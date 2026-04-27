@@ -7,14 +7,15 @@
 }
 
 .read-frog-translated-block-content {
-  display: inline-block;
-  margin: 8px 0 !important;
+  display: block;
+  margin: 1em 0 0.5em !important;
   color: inherit;
   font-family: inherit;
+  white-space: pre-wrap; /* Preserve paragraph breaks in bilingual mode */
 }
 
 .read-frog-translated-block-content[data-read-frog-float-wrap="true"] {
-  display: block !important;
+  display: inline-block !important;
 }
 
 .read-frog-translated-inline-content {

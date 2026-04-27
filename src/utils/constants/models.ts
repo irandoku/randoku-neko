@@ -140,6 +140,13 @@ export const LLM_MODEL_OPTIONS: Array<{
     options: { thinkingConfig: { thinkingBudget: 0, includeThoughts: false } } satisfies GoogleGenerativeAIProviderOptions as Record<string, JSONValue>,
   },
 
+  // Ollama local models — default to think: false to stop Qwen 3.5 etc. from
+  // generating excessive thinking chains that blow through 20-second timeouts.
+  {
+    pattern: /^qwen3(?:\.5)?:/,
+    options: { think: false } as Record<string, JSONValue>,
+  },
+
   // Claude - disable thinking
   {
     pattern: /^claude-/,

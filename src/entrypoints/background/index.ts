@@ -6,7 +6,6 @@ import { onMessage } from "@/utils/message"
 import { openOptionsPage } from "@/utils/navigation"
 import { SessionCacheGroupRegistry } from "@/utils/session-cache/session-cache-group-registry"
 import { runAiSegmentSubtitles } from "./ai-segmentation"
-import { setupAnalyticsMessageHandlers } from "./analytics"
 import { dispatchBackgroundStreamPort } from "./background-stream"
 import { ensureInitializedConfig } from "./config"
 import { setUpConfigBackup } from "./config-backup"
@@ -87,7 +86,8 @@ export default defineBackground({
     })
 
     newUserGuide()
-    setupAnalyticsMessageHandlers()
+    // NOTE(randoku): PostHog analytics disabled in randoku-neko fork
+    // setupAnalyticsMessageHandlers()
     translationMessage()
 
     // Register context menu listeners synchronously
